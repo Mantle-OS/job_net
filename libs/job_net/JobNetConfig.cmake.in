@@ -1,0 +1,25 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(Threads)
+find_dependency(PkgConfig)
+
+if(NOT TARGET Job::Core)
+    find_dependency(JobCore CONFIG)
+endif()
+
+if(NOT TARGET Job::Threads)
+    find_dependency(JobThreads CONFIG)
+endif()
+
+if(NOT TARGET Job::Crypto)
+    find_dependency(JobCrypto CONFIG)
+endif()
+
+pkg_check_modules(LibOpenSSL REQUIRED IMPORTED_TARGET openssl)
+pkg_check_modules(LibCrypto REQUIRED IMPORTED_TARGET libcrypto)
+
+include("${CMAKE_CURRENT_LIST_DIR}/JobNetTargets.cmake")
+
+check_required_components(JobNet)
